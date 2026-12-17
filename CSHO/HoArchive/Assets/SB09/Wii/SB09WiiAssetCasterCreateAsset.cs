@@ -4,6 +4,8 @@
 namespace SB09WiiAsset{
     public static partial class SB09WiiAssetCaster{
         public static Asset.AssetEntity CreateAsset(HoArchive.wmlTypeID wmlTypeID){
+            if (wmlTypeID == HoArchive.wmlTypeID.Ledge) return new Ledge();
+            if (wmlTypeID == HoArchive.wmlTypeID.LedgeGrab) return new LedgeGrab();
             if (wmlTypeID < HoArchive.wmlTypeID.FXObjectSystem){
                 if (wmlTypeID < HoArchive.wmlTypeID.Hammer){
                     if (wmlTypeID < HoArchive.wmlTypeID.HitButton){

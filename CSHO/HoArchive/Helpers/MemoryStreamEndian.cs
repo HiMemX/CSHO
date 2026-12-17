@@ -264,6 +264,10 @@ namespace HoArchive{
         public void WriteE(byte input){
             WriteByte(input);
         }
+
+        public void WriteE(sbyte input){
+            WriteByte((byte)input);
+        }
         
         public void WriteE(ushort input){
             byte[] bytes = BitConverter.GetBytes(input);

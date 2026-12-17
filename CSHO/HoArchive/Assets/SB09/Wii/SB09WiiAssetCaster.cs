@@ -4,6 +4,8 @@
 namespace SB09WiiAsset{
     public static partial class SB09WiiAssetCaster{
         public static Asset.AssetEntity ReadAsset(HoArchive.MemoryStreamEndian file, HoArchive.wmlTypeID wmlTypeID){
+            if (wmlTypeID == HoArchive.wmlTypeID.Ledge) return new Ledge(file);
+            if (wmlTypeID == HoArchive.wmlTypeID.LedgeGrab) return new LedgeGrab(file);
             if (wmlTypeID < HoArchive.wmlTypeID.FXObjectSystem){
                 if (wmlTypeID < HoArchive.wmlTypeID.Hammer){
                     if (wmlTypeID < HoArchive.wmlTypeID.HitButton){

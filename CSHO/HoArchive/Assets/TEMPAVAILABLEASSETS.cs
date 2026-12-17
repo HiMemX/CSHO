@@ -31,7 +31,14 @@ namespace Asset{
             HoArchive.wmlTypeID.Camera,
             HoArchive.wmlTypeID.Camera_Tweak,
 
+            HoArchive.wmlTypeID.NPCTemplate,
+            HoArchive.wmlTypeID.CharacterAssets,
+            HoArchive.wmlTypeID.WallNet,
+            HoArchive.wmlTypeID.MovePoint,
+            HoArchive.wmlTypeID.LedgeGrab,
+            HoArchive.wmlTypeID.Ledge,
 
+            HoArchive.wmlTypeID.SkeletonBlob,
             HoArchive.wmlTypeID.Model,
             HoArchive.wmlTypeID.GenericShader,
             HoArchive.wmlTypeID.Material,
@@ -39,6 +46,7 @@ namespace Asset{
             HoArchive.wmlTypeID.StaticGeometry,
             HoArchive.wmlTypeID.SkinGeometry, // Needs work
             HoArchive.wmlTypeID.RawBlob,
+            HoArchive.wmlTypeID.RenderMode,
 
             HoArchive.wmlTypeID.UVMovementSettings,
 

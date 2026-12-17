@@ -184,10 +184,10 @@ namespace HoArchive{
             string dir = String.Join("/", dirlist);
             
             //string path = currfoldername.Split("_")[0] + "/" + String.Join("_", currfoldername.Split("_")[1..^0]) + "/[ASSET] " + wmlTypeID.ToString() + "/" + name  + " [" + System.Convert.ToHexString(BitConverter.GetBytes(uidSelf).Reverse().ToArray()) + "]" +".dat";
-            string path;
+            string path = wmlTypeID.ToString() + "/" + name + " [" + System.Convert.ToHexString(BitConverter.GetBytes(uidSelf).Reverse().ToArray()) + "]" +".dat";
 
-            if(dir == ""){path = "[ASSETS] " + wmlTypeID.ToString() + "/" + newname.Split("/").Last() + " [" + System.Convert.ToHexString(BitConverter.GetBytes(uidSelf).Reverse().ToArray()) + "]" +".dat";}
-            else{path = dir + "/[ASSETS] " + wmlTypeID.ToString() + "/" + newname.Split("/").Last() + " [" + System.Convert.ToHexString(BitConverter.GetBytes(uidSelf).Reverse().ToArray()) + "]" +".dat";}
+            //if(dir == ""){path = "[ASSETS] " + wmlTypeID.ToString() + "/" + newname.Split("/").Last() + " [" + System.Convert.ToHexString(BitConverter.GetBytes(uidSelf).Reverse().ToArray()) + "]" +".dat";}
+            //else{path = dir + "/[ASSETS] " + wmlTypeID.ToString() + "/" + newname.Split("/").Last() + " [" + System.Convert.ToHexString(BitConverter.GetBytes(uidSelf).Reverse().ToArray()) + "]" +".dat";}
             file.WriteLine(indent + "$" + System.Convert.ToHexString(BitConverter.GetBytes(uidSelf).Reverse().ToArray()) + " " + path.PadRight(120, ' ') + "	" + wmlTypeID.ToString().PadRight(20) + "	blobAlign=" + blobAlign + "	subType=" + subType + "	blobFlags=" + blobFlags);
         }
 

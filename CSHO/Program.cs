@@ -56,9 +56,46 @@ namespace CSHO
     {
         static void Main(string[] args)
         {
-            Example.RandomizeSimpleObjects.Run(@"d:\Extracted roms\ToS WII\DATAmod\files\SB09\Levels\SHUB.ho");
+            //Example.RandomizeSimpleObjects.Run(@"d:\Extracted roms\ToS WII\DATAmod\files\SB09\Levels\SHUB.ho");
+/*
+            Handler handler = new();
+            handler.Open(@"D:\Extracted roms\ToS WII\DATAReverseEngineering\files\SB09\Levels\SL01.ho");
 
-            /*string basepath = @"C:\Users\felix\Desktop\Random Stuff\Roms\Wii\ToS - Exctracted\DATA\files\SB09\Levels";
+            TOCEntry ledgegrab = handler.CreateAsset(wmlTypeID.LedgeGrab);
+            ledgegrab.uidSelf = handler.GenerateAssetID();
+
+            TOCEntry ledge = handler.CreateAsset(wmlTypeID.Ledge);
+            ledge.uidSelf = handler.GenerateAssetID();
+
+
+            (ledgegrab.entity as LedgeGrab).LedgeUid = ledge.uidSelf;
+
+            handler.GetParcelTOCs()[0].AddTOCEntry(ledgegrab);
+            handler.GetParcelTOCs()[0].AddTOCEntry(ledge);
+
+            handler.path = @"d:\Extracted roms\ToS WII\DATAmod\files\SB09\Levels\SL01.ho";
+
+            handler.Save();
+            handler.Close();
+*/
+
+            string basepath = @"C:\Users\felix\Desktop\Random_stuff\Wall E PS3\Levels";
+            string[] allfiles = Directory.GetFiles(basepath, "*.*", SearchOption.AllDirectories);
+            
+            Handler handler = new();
+
+            foreach(string path in allfiles)
+            {
+
+                handler.Open(path);
+
+                handler.ExportLSET(@"C:\Users\felix\Desktop\Random_stuff\Wall E PS3\Extracted");
+
+                Console.WriteLine(path);
+                handler.Close();
+            }
+
+            /*
             List<string> paths = new() {"SHUB.ho", "SL01.ho", "SL02.ho", "SL04.ho", "SL05.ho", "SL06.ho", "SL07.ho", "SL08.ho"};
 
             Handler handler = new();

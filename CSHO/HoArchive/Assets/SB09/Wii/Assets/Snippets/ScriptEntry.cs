@@ -10,7 +10,7 @@ namespace SB09WiiAsset{
         public ulong dstAsset { get; set; } = new();
         [TypeConverter(typeof(ExpandableObjectConverter))]
         public __dstEvent__ dstEvent { get; set; }
-        public bool unknown1 { get; set; } = new();
+        public bool unknown1 { get; set; } = true;
         public byte unknown2 { get; set; } = new();
         public byte unknown3 { get; set; } = new();
         public byte unknown4 { get; set; } = new();

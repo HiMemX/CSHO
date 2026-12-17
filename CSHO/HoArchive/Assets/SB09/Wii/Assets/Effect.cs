@@ -104,17 +104,28 @@ namespace SB09WiiAsset{
             }
         }
 
-        public ulong GetShaderID()
+        private ushort GetDefaultShaderIndex()
         {
             
-            foreach(Shader s in shaders){
-                if(s.paramIndices._element0.b.Count > 0){ return s.shaderID; }
-            }
+            byte lodIndex = techniques[0].stages.element3.lodIndex;
+            ushort featureIndex = lods[lodIndex].featureIndex;
+            ushort passIndex = features[featureIndex].passIndex;
+            return passes[passIndex].shaderIndex;
+        }
 
-            return 0;
+        public ulong GetShaderID()
+        {
+            return shaders[GetDefaultShaderIndex()].shaderID;
+
+            //foreach(Shader s in shaders){
+            //    if(s.paramIndices._element0.b.Count > 0){ return s.shaderID; }
+            //}
         }
 
         public ulong GetRenderModeID(){
+
+            return shaders[GetDefaultShaderIndex()].renderModeID;
+
             foreach(Shader s in shaders){
                 if(s.paramIndices._element0.b.Count > 0){ return s.renderModeID; }
             }

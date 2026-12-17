@@ -44,7 +44,7 @@ namespace CSHO{
                     
                     if (entry.uidAsset == asset.uidSelf){name = entry.name; break;}
                 }
-                newname = "";
+                /*newname = "";
                 foreach(string bit in name.Replace("_", ".").Split(".")){
                     if(bit == "tif"){newname += "." + bit;}
                     else{
@@ -56,15 +56,17 @@ namespace CSHO{
                 dirlist = newname.Split("/").ToList();
                 dirlist.RemoveAt(dirlist.Count - 1);
                 dir = String.Join("/", dirlist);
-                
+                */
+
+
                 //dir = String.Join("/", dirlist);
                 //assetpath = dir + "/[ASSETS] " + asset.wmlTypeID.ToString() + "/" + newname.Split("/").Last() + " [" + System.Convert.ToHexString(BitConverter.GetBytes(asset.uidSelf).Reverse().ToArray()) + "]" +".dat";
                 //dir = "/" + currfoldername.Split("_")[0] + "/" + String.Join("_", currfoldername.Split("_")[1..^0]) + "/[ASSET] " + asset.wmlTypeID.ToString();
                 //Directory.CreateDirectory(path + "/Assets/" + asset.wmlTypeID.ToString() + dir);
-                Directory.CreateDirectory(path + "/Assets/" + dir + "/[ASSETS] " + asset.wmlTypeID.ToString());
+                Directory.CreateDirectory(path + "/Assets/" + asset.wmlTypeID.ToString());
                 //Console.WriteLine(path + "/Assets/" + dir + "/[ASSETS] " + asset.wmlTypeID.ToString());
                 //Console.WriteLine(newname);
-                try{file2 = new HoArchive.BinaryWriterEndian(path + "/Assets/" + dir + "/[ASSETS] " + asset.wmlTypeID.ToString() + "/" + newname.Split("/").Last()  + " [" + System.Convert.ToHexString(BitConverter.GetBytes(asset.uidSelf).Reverse().ToArray()) + "]" +".dat", false);}//assetpath, endian);}
+                try{file2 = new HoArchive.BinaryWriterEndian(path + "/Assets/" + asset.wmlTypeID.ToString() + "/" + name + " [" + System.Convert.ToHexString(BitConverter.GetBytes(asset.uidSelf).Reverse().ToArray()) + "]" +".dat", false);}//assetpath, endian);}
                 catch(FileNotFoundException){ file2.Dispose(); return "ERR_FILE_NOT_FOUND"; }
                 catch(DirectoryNotFoundException) { file2.Dispose();  return "ERR_DIRECTORY_NOT_FOUND";}
                 catch(IOException)          { file2.Dispose();  return "ERR_IO_EXCEPTION"; }
